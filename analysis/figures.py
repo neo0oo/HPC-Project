@@ -177,8 +177,8 @@ def fig_platforms():
     bars = [
         ("1 core\nbaseline kernel", best(RAW / "optimize_1core", lambda r: one(r) and r["kernel"] == "chunked")),
         ("1 core\nfused", best(RAW / "optimize_1core", lambda r: one(r) and r["kernel"] == "fused")),
-        ("32 cores, OpenMP\n(fused)", best(RAW / "optimize_32", lambda r: one(r) and r["kernel"] == "fused")),
-        ("2 nodes, MPI 32\n(baseline kernel)", best(RAW / "mpi_2node", lambda r: r.get("layout") == "16+16_2nodes")),
+        ("32 cores\nOpenMP, fused", best(RAW / "optimize_32", lambda r: one(r) and r["kernel"] == "fused")),
+        ("2 nodes, 32 ranks\nMPI, baseline", best(RAW / "mpi_2node", lambda r: r.get("layout") == "16+16_2nodes")),
         ("GPU Ada\nOpenACC", best(RAW / "gpu_openacc", lambda r: r["version"] == "acc_gpu" and r["host"] == "haskell")),
         ("GPU Ada\nCUDA", best(RAW / "gpu_targets", lambda r: one(r) and r["host"] == "haskell")),
         ("GPU Blackwell\nOpenACC", best(RAW / "gpu_openacc", lambda r: r["version"] == "acc_gpu" and r["host"] == "fortran")),

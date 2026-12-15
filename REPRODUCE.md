@@ -7,7 +7,7 @@ All commands are run from the repository root on the SciTech login node. Every j
 ```bash
 git clone https://github.com/neo0oo/HPC-Project.git
 cd HPC-Project
-git checkout <tag used in the report>
+git checkout v1.0-report      # the version used in docs/REPORT.md
 ```
 
 ## 1. Toolchain
